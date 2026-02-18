@@ -1,16 +1,104 @@
 ---
+import Badget from '../components/Badget.astro';
+import Hero from '../components/Hero.astro';
+import Layout from '../layouts/Layout.astro';
+import SimpleCard from '../components/SimpleCard.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import StatCard from '../components/StatCard.astro';
 
+import Prices from '../sections/Prices.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+	<Hero />
+
+	<section class="about-us">
+		<div class="main-wrapper flex-column gap-xlarge">
+			<div class="content flex-row gap-medium">
+				<div class="column w-40">
+					<Badget text="About Us" />
+					<h2>The <span>power</span> Behind your vision</h2>
+				</div>
+
+				<div class="column w-60">
+					<p class="text-18"><strong>Revamp is dedicated to helping you achieve your fitness and wellness goals through expert coaching. Personalized workout plans, and nutrition guidance</strong></p>
+
+					<div class="cards flex-row gap-medium">
+						<SimpleCard
+							title="Our Mission"
+							text="To empower individuals to reach their full potential through personalized fitness coaching, cutting-edge techniques, and unwavering support."
+						/>
+
+						<SimpleCard
+							title="Our Mission"
+							text="To empower individuals to reach their full potential through personalized fitness coaching, cutting-edge techniques, and unwavering support."
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div class="content">
+				<VideoPlayer />
+
+				<div class="stats flex-row gap-medium">
+					<StatCard
+						number="10"
+						currency='+'
+						title="Happy Clients"
+						descript="Join our community of satisfied clients who have transformed their lives with our expert coaching."
+					/>
+
+					<StatCard
+						number="100000"
+						title="Happy Clients"
+						descript="Join our community of satisfied clients who have transformed their lives with our expert coaching."
+					/>
+
+					<StatCard
+						number="30000"
+						title="Happy Clients"
+						descript="Join our community of satisfied clients who have transformed their lives with our expert coaching."
+					/>
+
+					<StatCard
+						number="123"
+						title="Happy Clients"
+						descript="Join our community of satisfied clients who have transformed their lives with our expert coaching."
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<Prices />
+</Layout>
+
+<style>
+	h2, h3, h4, h5, h6 {
+		font-family: var(--font-headline);
+		color: var(--color-secondary);
+		font-weight: 700;
+		font-size: 4.5rem;
+		text-transform: uppercase;
+		line-height: 1.2;
+	}
+
+	h2 span, h3 span, h4 span, h5 span, h6 span {
+		color: var(--color-primary);
+	}
+
+	section {
+		padding: 8rem 0;
+	}
+
+	p {
+		line-height: 1.5;
+		color: var(--color-text);
+		margin-bottom: 1rem;
+	}
+
+	p strong {
+		color: var(--color-secondary);
+		font-weight: 600;
+	}
+</style>

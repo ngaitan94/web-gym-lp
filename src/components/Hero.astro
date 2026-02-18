@@ -1,0 +1,201 @@
+---
+import Button from './Button.astro';
+import Marquee from './Marquee.astro';
+---
+
+<section class="hero">
+    <div class="bg">
+        <img src="#" alt="Imagen">
+    </div>
+
+    <div class="main-wrapper">
+        <div class="captions">
+            <h1 class="headline">
+                Achieve your <span>fitness</span> dreams
+            </h1>
+
+            <p class="subline">
+                Through personalized coaching, cutting edge techniques and support we will help you achieve the fitness goals you have always wanted
+            </p>
+
+            <div class="ctas">
+                <Button href='#' type='primary'>
+                    <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    >
+                        <path d="M9 6l6 6l-6 6" />
+                    </svg>
+                </Button>
+
+                <Button href='#' color='#ffffff' bgColor='transparent'>
+                    <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="0.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    >
+                        <path d="M10 18l6 -6l-6 -6v12" />
+                    </svg>
+                </Button>
+            </div>
+
+            <div class="reviews">
+                <div class="photos">
+                    <img src="https://avatar.iran.liara.run/public" alt="Foto de usuario 1">
+                    <img src="https://avatar.iran.liara.run/public" alt="Foto de usuario 2">
+                    <img src="https://avatar.iran.liara.run/public" alt="Foto de usuario 3">
+                    <img src="https://avatar.iran.liara.run/public" alt="Foto de usuario 4">
+                </div>
+
+                <div class="info">
+                    <span class="rating">
+                        <span>★ ★ ★ ★ ☆</span> 4.8
+                    </span>
+
+                    <div class="text">
+                        10k+ Happy Clients
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <Marquee text="Join our community today and start your journey to a healthier, happier you! " bgColor="var(--color-primary)" textColor="var(--color-secondary)" />
+</section>
+
+<style>
+    .hero {
+        width: 100%;
+        height: 100dvh;
+        background-color: var(--color-secondary);
+
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        position: relative;
+        z-index: var(--base-layout);
+    }
+
+    .hero .bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        z-index: var(--base-layout);
+    }
+
+    .hero .bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hero .main-wrapper {
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        position: relative;
+    }
+
+    .hero .main-wrapper .captions {
+        width: 100%;
+        max-width: 50%;
+
+        color: var(--color-light);
+    }
+
+    .hero .main-wrapper .captions .headline {
+        font-family: var(--font-headline);
+        font-size: 7rem;
+        line-height: 1;
+        margin-bottom: 1rem;
+        color: var(--color-light);
+    }
+
+    .hero .main-wrapper .captions .headline span {
+        color: var(--color-primary);
+    }
+
+    .hero .main-wrapper .captions .subline {
+        font-size: 1.2rem;
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        text-wrap: pretty;
+    }
+
+    .hero .main-wrapper .captions .ctas {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-medium);
+        margin-bottom: 2rem;
+    }
+
+    .hero .main-wrapper .captions .reviews {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-medium);
+    }
+
+    .hero .main-wrapper .captions .reviews .photos {
+        display: flex;
+        align-items: center;
+    }
+
+    .hero .main-wrapper .captions .reviews .photos img {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--rounded);
+        border: 2px solid var(--color-light);
+        object-fit: cover;
+        object-position: center;
+
+        margin-left: -10px;
+    }
+
+    .hero .main-wrapper .captions .reviews .photos img:first-child {
+        margin-left: 0px;
+    }
+
+    .hero .main-wrapper .captions .reviews .info {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+    }
+
+    .hero .main-wrapper .captions .reviews .info .rating {
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .hero .main-wrapper .captions .reviews .info .rating span {
+        color: var(--color-primary);
+    }
+
+    .hero .main-wrapper .captions .reviews .info .text {
+        font-size: 1rem;
+    }
+
+
+
+</style>

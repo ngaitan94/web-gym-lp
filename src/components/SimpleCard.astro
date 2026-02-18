@@ -1,0 +1,44 @@
+---
+interface Props {
+    title: string;
+    text: string;
+}
+
+const { title = "Lorem ipsum", text= "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Odit natus dicta enim, accusamus cupiditate veritatis." } = Astro.props;
+---
+
+<div class="simple-card">
+    <h3 class="title">
+        {title}
+    </h3>
+
+    <p class="text">
+        {text}
+</div>
+
+<style>
+.simple-card {
+    flex: 1;
+    width: 100%;
+    padding: 2rem 1rem;
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-light-grey);
+    border-radius: var(--border-radius);
+}
+
+.simple-card .title {
+    font-family: var(--font-headline);
+    color: var(--color-secondary);
+    width: 70%;
+    font-size: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-light-grey);
+}
+
+.simple-card .text {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+}
+</style>

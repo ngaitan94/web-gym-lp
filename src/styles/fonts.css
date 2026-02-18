@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'Coluna';
+    src: url('/fonts/Coluna-CondensedBold.woff2') format('woff2'),
+        url('/fonts/Coluna-CondensedBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}

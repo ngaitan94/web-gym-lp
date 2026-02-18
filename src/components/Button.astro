@@ -1,0 +1,56 @@
+---
+interface Props {
+    href: string;
+    text?: string;
+    bgColor?: string;
+    color?: string;
+    type?: 'primary' | 'secondary';
+    align?: 'left' | 'right';
+}
+
+const { href, text = 'Lorem ipsum', bgColor = 'var(--color-primary)', color = 'var(--color-secondary)', type } = Astro.props;
+---
+
+<a href={href} class={`cta ${type}`}>
+    <span class="icon">
+        <slot />
+    </span>
+
+    <span class="text">
+        {text}
+    </span>
+</a>
+
+<style define:vars={{ bgColor, color }}>
+    .cta {
+        width: max-content;
+        padding: 1rem 2.5rem;
+        border-radius: 3rem;
+        font-weight: 600;
+        background-color: var(--bgColor);
+        color: var(--color);
+
+        display: inline-flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: center;
+        gap: .2rem;
+
+        transition: var(--transition);
+        transform: scale(1);
+    }
+
+    .cta:hover {
+        transform: scale(1.02);
+    }
+
+    .primary {
+        background-color: var(--color-primary);
+        color: var(--color-secondary);
+    }
+
+    .secondary {
+        background-color: var(--color-secondary);
+        color: var(--color-primary);
+    }
+</style>

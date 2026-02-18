@@ -1,0 +1,145 @@
+---
+
+---
+
+<div class="video-player">
+    <div class="bg">
+        <img src="/assets/video_poster.avif" alt="Video poster">
+    </div>
+
+    <a class="button" href="#">
+        Play Video
+
+        <span class="icon">
+            <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            >
+                <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" />
+            </svg>
+        </span>
+    </a>
+</div>
+
+<div class="video-modal">
+    <div class="container">
+        <div class="close-button">
+            <button>
+                <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#000000"
+                stroke-width="0.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                >
+                <path d="M18 6l-12 12" />
+                <path d="M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    
+        <div class="content">
+            <iframe
+                width="100%"
+                height="728"
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </div>
+</div>
+
+<style>
+.video-player {
+    width: 100%;
+    aspect-ratio: 1208 / 565;;
+    border-radius: var(--border-radius);
+    background-color: var(--color-light-grey);
+    overflow: hidden;
+    margin-bottom: 2rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.video-player .bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.video-player .bg::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, #046c6047 0% 100%);
+    z-index: 2;
+}
+
+.video-player .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    text-decoration: none;
+    background-color: var(--color-light);
+    border-radius: 2rem;
+    border: 1px solid var(--color-primary);
+    transition: var(--transition);
+    position: relative;
+
+    z-index: 2;
+}
+
+.video-player .button:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.video-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-overlay);
+    justify-content: center;
+    align-items: center;
+    z-index: var(--modal-layer);
+}
+</style>
+
+<script>
+    const videoPlayer = document.querySelector('.video-player .button') as HTMLAnchorElement;
+    const videoModal = document.querySelector('.video-modal') as HTMLDivElement;
+    const closeButton = document.querySelector('.video-modal .close-button button') as HTMLButtonElement;
+    const iframe = document.querySelector('.video-modal iframe') as HTMLIFrameElement;
+
+    videoPlayer.addEventListener('click', (e) => {
+        e.preventDefault();
+        videoModal.style.display = 'flex';
+    });
+</script>
